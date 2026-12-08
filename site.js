@@ -1,14 +1,21 @@
 // Shared behaviour for all pages
 (function () {
-  // Email link built at runtime so it is not in the static HTML (anti-scraping)
+  // Email is revealed only on click and never appears in the static HTML (anti-scraping)
   const emailEl = document.getElementById("email");
   if (emailEl) {
-    const addr = ["c.n.siro", "cwi.nl"].join(String.fromCharCode(64));
-    const a = document.createElement("a");
-    a.href = "mailto:" + addr;
-    a.textContent = addr;
-    a.setAttribute("aria-label", "Email Clemencia Siro");
-    emailEl.replaceWith(a);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "email-reveal";
+    btn.textContent = "Show email address";
+    btn.addEventListener("click", () => {
+      const addr = ["c.n.siro", "cwi.nl"].join(String.fromCharCode(64));
+      const a = document.createElement("a");
+      a.href = "mailto:" + addr;
+      a.textContent = addr;
+      btn.replaceWith(a);
+      a.focus();
+    });
+    emailEl.replaceWith(btn);
   }
 
   // Publication filters (publications page only)

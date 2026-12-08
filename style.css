@@ -878,3 +878,14 @@ body {
 .publications-section .filters { margin-bottom: 0; }
 
 .publications-section .publication > p:first-child { grid-column: 1 / -1; }
+
+.email-reveal {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
